@@ -2,6 +2,13 @@
 pipeline {
     agent any
 
+    options {
+        timestamps()
+        timeout(time: 30, unit: 'MINUTES')
+        disableConcurrentBuilds()
+        skipDefaultCheckout(true)
+    }
+
     environment {
         CI = 'true'
         ENVIRONMENT = 'QA'
@@ -10,26 +17,31 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
-                echo 'Repository checkout completed'
+                echo 'Checking out latest source code from GitHub'
+                checkout scm
             }
         }
 
         stage('Install Dependencies') {
             steps {
+                echo 'Installing npm dependencies'
                 bat 'npm ci'
             }
         }
 
         stage('Install Playwright Browser') {
             steps {
+                echo 'Installing Chromium browser'
                 bat 'npx playwright install chromium'
             }
         }
 
         stage('TypeScript Check') {
             steps {
+                echo 'Checking TypeScript compilation'
                 bat 'npm run typecheck'
             }
         }
@@ -51,8 +63,20 @@ pipeline {
 
     post {
         always {
-            archiveArtifacts artifacts: 'playwright-report/**, test-results/**',
+            echo 'Archiving Playwright test reports'
+
+            archiveArtifacts(
+                artifacts: 'playwright-report/**, test-results/**',
                 allowEmptyArchive: true
+            )
+        }
+
+        success {
+            echo 'Automation pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Automation pipeline failed. Check the logs and Playwright report.'
         }
     }
 }

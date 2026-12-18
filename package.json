@@ -15,10 +15,12 @@
     "test:ui:login": "playwright test tests/ui/login",
     "test:ui:pim": "playwright test tests/ui/pim",
     "test:report": "playwright show-report",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "setup": "npm ci && npx playwright install chromium",
+    "report": "playwright show-report"
   },
   "devDependencies": {
-    "@playwright/test": "^1.55.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^24.0.0",
     "dotenv": "^17.0.0",
     "typescript": "^5.9.0"

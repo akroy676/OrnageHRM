@@ -15,8 +15,11 @@ export async function loginBeforeTest(page: Page): Promise<LoginPage> {
 
 export async function logoutAfterTest(page: Page): Promise<void> {
   try {
-    await page.goto(`${config.baseUrl}/web/index.php/auth/logout`);
-  } catch {
-    // The test runner still closes the isolated context even if logout fails.
+    await page.goto(`${config.baseUrl}/web/index.php/auth/logout`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 10000
+    });
+  } catch (error) {
+    console.log('Logout cleanup could not complete:', error);
   }
 }
