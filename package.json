@@ -1,0 +1,26 @@
+{
+  "name": "orangehrm-playwright-automation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:ui:admin": "playwright test tests/ui/admin",
+    "test:ui:dashboard": "playwright test tests/ui/dashboard",
+    "test:ui:leave": "playwright test tests/ui/leave",
+    "test:api": "playwright test tests/api",
+    "test:all": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui:login": "playwright test tests/ui/login",
+    "test:ui:pim": "playwright test tests/ui/pim",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/node": "^24.0.0",
+    "dotenv": "^17.0.0",
+    "typescript": "^5.9.0"
+  }
+}

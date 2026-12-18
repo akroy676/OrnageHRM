@@ -1,0 +1,1 @@
+Create a focused OrangeHRM UI test using src/fixtures/ui.fixture.ts and an existing or newly inspected Page Object. Use accessible locators and meaningful Playwright assertions. Do not duplicate login or logout.
